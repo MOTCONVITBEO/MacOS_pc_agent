@@ -118,15 +118,32 @@ class BrowserBrain:
 
         self._profile_dir.mkdir(parents=True, exist_ok=True)
         self._playwright = await async_playwright().start()
-        launch_options = {
+
+        launch_options: dict[str, Any] = {
             "user_data_dir": str(self._profile_dir),
             "headless": False,
+            "ignore_default_args": ["--enable-automation", "--no-sandbox"],
+            "args": [
+                "--disable-blink-features=AutomationControlled",
+                "--no-first-run",
+                "--no-default-browser-check",
+                "--profile-directory=Default",
+            ],
         }
+
+        chrome_mac_path = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
         try:
-            self._context = await self._playwright.chromium.launch_persistent_context(
-                **launch_options,
-                channel="chrome",
-            )
+            if platform.system() == "Darwin" and Path(chrome_mac_path).exists():
+                self._context = await self._playwright.chromium.launch_persistent_context(
+                    **launch_options,
+                    executable_path=chrome_mac_path,
+                )
+            else:
+                self._context = await self._playwright.chromium.launch_persistent_context(
+                    **launch_options,
+                    channel="chrome",
+                )
         except PlaywrightError as chrome_error:
             self._log(
                 "Không tìm thấy Chrome hoặc không thể mở Chrome; thử Chromium của Playwright."
@@ -150,6 +167,7 @@ class BrowserBrain:
             else await self._context.new_page()
         )
         return self._context, self._page
+    
 
     async def _ask_gemini_web(self, prompt: str, image_bytes: bytes | None) -> str:
         context, page = await self._ensure_browser()
