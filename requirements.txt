@@ -1,0 +1,21 @@
+google-genai>=1.0.0
+openai>=1.40.0
+litellm>=1.40.0
+mcp>=1.2.0
+python-dotenv>=1.0.0
+customtkinter>=5.2.2
+Pillow>=10.0.0
+pypdf>=5.0.0
+mss>=9.0.1
+pyautogui>=0.9.54
+pyperclip>=1.8.2
+playwright>=1.45.0
+opencv-python>=4.9.0
+requests>=2.31.0
+pynput>=1.7.7
+pyobjc-framework-Cocoa>=10.0; sys_platform == "darwin"
+piper-tts>=1.2.0
+faster-whisper>=1.0.3
+sounddevice>=0.5.0
+soundfile>=0.12.1
+numpy>=1.26.0

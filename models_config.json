@@ -1,0 +1,46 @@
+{
+  "models": [
+    {
+      "provider_name": "Gemini",
+      "model_id": "gemini-3.6-flash",
+      "base_url": "",
+      "api_key_env": "GEMINI_API_KEY",
+      "supports_vision": true
+    },
+    {
+      "provider_name": "Claude",
+      "model_id": "claude-sonnet-4-20250514",
+      "base_url": "",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "supports_vision": true
+    },
+    {
+      "provider_name": "OpenAI",
+      "model_id": "gpt-4o-mini",
+      "base_url": "",
+      "api_key_env": "OPENAI_API_KEY",
+      "supports_vision": true
+    },
+    {
+      "provider_name": "DeepSeek",
+      "model_id": "deepseek-chat",
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "supports_vision": false
+    },
+    {
+      "provider_name": "OpenRouter",
+      "model_id": "openai/gpt-4o-mini",
+      "base_url": "https://openrouter.ai/api/v1",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "supports_vision": true
+    },
+    {
+      "provider_name": "Ollama Local",
+      "model_id": "llama3.2",
+      "base_url": "http://localhost:11434",
+      "api_key_env": "",
+      "supports_vision": false
+    }
+  ]
+}
